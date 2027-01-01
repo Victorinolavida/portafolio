@@ -1,6 +1,6 @@
 # Victorino Lavida · Portfolio
 
-Source code for [victorinolavida.com](https://victorinolavida.com), my personal portfolio. It is a static site covering my work experience, projects, and background as a backend engineer, with a case study page for each project.
+Source code for [victorinolavida.com](https://victorinolavida.com), my personal portfolio. It is a static site covering my work experience, projects, and background as a backend engineer, with case study pages for the main projects.
 
 Built with [Astro](https://astro.build), TypeScript, and plain CSS, and deployed on [Vercel](https://vercel.com).
 
