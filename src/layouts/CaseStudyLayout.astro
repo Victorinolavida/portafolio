@@ -41,7 +41,12 @@ const { name, description, lead, repository, video, videoLabel } = Astro.props
 
     <slot />
     <p class="case-study-back">
-      <a class="text-link" href="/#projects">Back to all projects</a>
+      <a
+        class="text-link"
+        href="/#projects"
+        data-analytics-event="section_navigation_click"
+        data-analytics-value="Projects">Back to all projects</a
+      >
     </p>
   </article>
 </BaseLayout>

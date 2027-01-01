@@ -65,7 +65,7 @@ A project can include a demo video. Set `video` to its URL without a file extens
 | Variable                  | Purpose                                                            | Default |
 | :------------------------ | :----------------------------------------------------------------- | :------ |
 | `CV_URL`                  | Public HTTP or HTTPS URL of the CV. The button is hidden if unset. | Unset   |
-| `PUBLIC_ENABLE_ANALYTICS` | Set to `true` to load Google Analytics and Google Tag Manager.     | `false` |
+| `PUBLIC_ENABLE_ANALYTICS` | Set to `true` to load Google Analytics.                            | `false` |
 
 Both values are read at build time and end up in the public page, so they must not contain secrets. Changing either one requires a new deployment.
 
@@ -73,7 +73,7 @@ For `CV_URL`, configure the file host to return `Content-Disposition: attachment
 
 ## Analytics
 
-Vercel Analytics is always included. Google Analytics and Google Tag Manager load only when `PUBLIC_ENABLE_ANALYTICS` is `true`, so leave it off locally and in preview deployments.
+Vercel Analytics is always included. Google Analytics loads only when `PUBLIC_ENABLE_ANALYTICS` is `true`, so leave it off locally and in preview deployments.
 
 When Google Analytics is enabled, the site sends these events:
 
@@ -85,6 +85,8 @@ When Google Analytics is enabled, the site sends these events:
 | `project_link_click`       | Click on a project's GitHub link         | `project_name` |
 | `case_study_click`         | Click on a project's case study link     | `project_name` |
 | `section_navigation_click` | Click on a link to a section of the page | `section`      |
+
+To see the parameters in reports, register `platform`, `project_name`, and `section` in Google Analytics under **Admin > Custom definitions**, as custom dimensions with the event scope. Without this, reports show how many clicks there were, but not which project, platform, or section they were for.
 
 `cv_download` counts clicks, not completed downloads. Browser settings and extensions can block any of these events.
 
