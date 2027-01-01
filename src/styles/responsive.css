@@ -117,10 +117,10 @@
   .case-study > .project-video {
     margin-bottom: 48px;
   }
-  .order-flow {
+  .flow {
     grid-template-columns: 1fr;
   }
-  .order-flow-commit::after {
+  .flow-link::after {
     content: ' ↓' / '';
   }
   .footer-bottom {

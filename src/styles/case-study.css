@@ -50,7 +50,7 @@
 .case-study-body h3:first-child {
   margin-top: 0;
 }
-.order-flow {
+.flow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
@@ -58,33 +58,45 @@
   max-width: 960px;
   margin-top: 2.5rem;
 }
-.order-flow-transaction {
+.flow-outlined {
   border: 2px solid var(--accent);
   padding: 1.5rem;
 }
-.order-flow-label {
+.flow-label {
   font-weight: 700;
 }
-.order-flow ol {
+.flow ol {
   margin: 0.9rem 0 0;
   padding-left: 1.4rem;
 }
-.order-flow li + li {
+.flow li + li {
   margin-top: 0.6rem;
 }
-.order-flow li::marker {
+.flow li::marker {
   color: var(--accent);
   font-weight: 700;
 }
-.order-flow-commit {
+.flow-link {
   color: var(--accent);
   font-weight: 700;
 }
-.order-flow-commit::after {
+.flow-link::after {
   content: ' →' / '';
 }
-.order-flow figcaption {
+.flow figcaption {
   grid-column: 1 / -1;
   color: #555;
   font-size: 0.9rem;
+}
+@media (min-width: 801px) {
+  .case-study-back {
+    margin-left: 25%;
+  }
+}
+.case-study-back {
+  margin-top: -2.5rem;
+  padding-bottom: 80px;
+}
+.case-study-back .text-link {
+  margin-top: 0;
 }

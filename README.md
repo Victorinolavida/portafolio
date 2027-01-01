@@ -1,6 +1,6 @@
 # Victorino Lavida · Portfolio
 
-Source code for [victorinolavida.com](https://victorinolavida.com), my personal portfolio. It is a static site covering my work experience, projects, and background as a backend engineer, with a case study page for the Trading App project.
+Source code for [victorinolavida.com](https://victorinolavida.com), my personal portfolio. It is a static site covering my work experience, projects, and background as a backend engineer, with a case study page for each project.
 
 Built with [Astro](https://astro.build), TypeScript, and plain CSS, and deployed on [Vercel](https://vercel.com).
 
@@ -58,7 +58,7 @@ The site runs at `http://localhost:4321`. The values in `.env` are optional.
 | Sponsors                             | `src/components/Sponsors.astro`     |
 | Site title, description, social URLs | `src/consts.ts`                     |
 
-A project can include a demo video. Set `video` to its URL without a file extension, and host both a `.webm` and an `.mp4` version at that address. To link a case study, add a page in `src/pages/projects/` and set `caseStudy` to its path.
+A project can include a demo video. Set `video` to its URL without a file extension, and host both a `.webm` and an `.mp4` version at that address. To add a case study, create a page in `src/pages/projects/` with `CaseStudyLayout` and set `caseStudy` to its path.
 
 ## Environment variables
 

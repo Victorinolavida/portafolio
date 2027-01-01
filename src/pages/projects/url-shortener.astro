@@ -1,0 +1,98 @@
+---
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro'
+import Section from '../../components/CaseStudy/Section.astro'
+import Flow from '../../components/CaseStudy/Flow.astro'
+---
+
+<CaseStudyLayout
+  name="URL Shortener"
+  description="How I built a URL shortener with Go, PostgreSQL, and Redis: the problem, the decisions, and the result."
+  lead="A URL shortener with links that can expire and statistics for every click."
+  repository="https://github.com/Victorinolavida/url_shorter"
+>
+  <Section title="Problem">
+    <p>
+      Shortening a URL looks simple: save it, return a code, and redirect anyone
+      who opens that code. The difficult parts are around the edges.
+    </p>
+    <p>
+      Two people can shorten the same URL at the same moment, and both should
+      get the same link. A link has to stop working when it expires. And a
+      redirect should still work when the cache or the click statistics fail.
+    </p>
+  </Section>
+
+  <Section title="Decisions">
+    <h3>Let the database prevent duplicates</h3>
+    <p>
+      My first version looked for an existing link and created one if there was
+      none. Two requests at the same time could both find nothing and create two
+      links.
+    </p>
+    <p>
+      Now PostgreSQL allows only one active link per URL, and a single query
+      either creates it or returns the one that exists. A reused link keeps its
+      original expiration, so the response always includes the real date.
+    </p>
+
+    <h3>Redirect even when Redis fails</h3>
+    <p>
+      A redirect looks in Redis first and falls back to PostgreSQL. Errors were
+      easy to handle, but a Redis server that hangs is worse, because the
+      request waits with it. Each call to Redis now has a limit of 250
+      milliseconds.
+    </p>
+
+    <Flow
+      first={{
+        label: 'Find the link',
+        steps: [
+          'Look for the code in Redis',
+          'If it is missing or Redis fails, read PostgreSQL',
+          'Check that the link is active and has not expired',
+        ],
+      }}
+      link="Found"
+      second={{
+        label: 'Redirect',
+        steps: [
+          'Save the click',
+          'Send the visitor to the original URL, even if the click was not saved',
+        ],
+      }}
+      caption="The path of a redirect. An unknown or expired code gets a 404 response."
+    />
+
+    <h3>Check expiration in two places</h3>
+    <p>
+      A background worker marks expired links and removes them from Redis, every
+      second by default. Each redirect also checks the date itself, so an
+      expired link stops working on time even if the worker is behind.
+    </p>
+
+    <h3>Count clicks without storing IP addresses</h3>
+    <p>
+      Each click records the browser, operating system, device, and country, and
+      whether it came from a bot. The IP address is saved only as a keyed hash,
+      never as the address itself.
+    </p>
+    <p>
+      The cost is one database write on every redirect, including those that
+      find the link in Redis.
+    </p>
+  </Section>
+
+  <Section title="Result">
+    <p>
+      The service has a small web page for creating links and seeing their
+      clicks by day and by device. The page is built into the Go program, so
+      there is no separate frontend to deploy.
+    </p>
+    <p>
+      Automated tests cover the cases that shaped the design: saving the same
+      URL many times at once, a Redis server that hangs, and links that have
+      expired. They run on every pull request against real PostgreSQL and Redis
+      instances.
+    </p>
+  </Section>
+</CaseStudyLayout>

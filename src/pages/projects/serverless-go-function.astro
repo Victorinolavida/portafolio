@@ -1,0 +1,94 @@
+---
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro'
+import Section from '../../components/CaseStudy/Section.astro'
+import Flow from '../../components/CaseStudy/Flow.astro'
+---
+
+<CaseStudyLayout
+  name="Serverless Go Function"
+  description="A login API on AWS Lambda, with the function and its infrastructure written in Go: the problem, the decisions, and the result."
+  lead="A small login API that runs on AWS Lambda. Both the function and the infrastructure around it are written in Go."
+  repository="https://github.com/Victorinolavida/go-aws"
+>
+  <Section title="Problem">
+    <p>
+      This is a learning project that I built while following a Frontend Masters
+      course. The goal was a complete serverless API: users can register, log
+      in, and open a route that requires a valid token.
+    </p>
+    <p>
+      The first version worked, but it was not safe. The key that signs the
+      tokens was written in the source code, tokens appeared in the logs, and a
+      wrong password could reach the user as a server error. I went back and
+      fixed all three.
+    </p>
+  </Section>
+
+  <Section title="Decisions">
+    <h3>Define the infrastructure in code</h3>
+    <p>
+      The AWS CDK describes the API, the function, the database table, and their
+      permissions in the same language as the function. One command creates
+      everything, and a change to the infrastructure can be reviewed like any
+      other code.
+    </p>
+
+    <Flow
+      first={{
+        label: 'AWS Lambda',
+        steps: [
+          'Receive the login request from API Gateway',
+          'Read the user from DynamoDB',
+          'Compare the password with its saved hash',
+        ],
+      }}
+      link="Match"
+      second={{
+        label: 'Access',
+        steps: [
+          'Return a signed token that lasts one hour',
+          'The client sends the token with its next requests',
+          'The function checks the token before opening a protected route',
+        ],
+      }}
+      caption="The path of a login. A wrong password gets a 401 response and no token."
+    />
+
+    <h3>Keep the signing key out of the code</h3>
+    <p>
+      AWS Secrets Manager now generates the key on the first deployment. The
+      function reads it once when it starts, so the key never appears in the
+      source code. The old key no longer works.
+    </p>
+
+    <h3>Return errors as responses</h3>
+    <p>
+      When a Lambda function returns an error, API Gateway hides the response
+      and sends a 502 instead. The function now answers every failure with a
+      normal response and the right status code.
+    </p>
+    <p>
+      An unknown username and a wrong password get the same answer, so the login
+      does not reveal who has an account.
+    </p>
+
+    <h3>Use one function for every route</h3>
+    <p>
+      A single Go program handles all three routes. For an API this small, that
+      leaves one thing to build and deploy.
+    </p>
+  </Section>
+
+  <Section title="Result">
+    <p>
+      The project deploys a working login API with one command, after building
+      the function. Automated tests cover the response codes, the token checks,
+      and that a login does not write its token to the logs.
+    </p>
+    <p>
+      It is not ready for production. The signing key is not rotated
+      automatically, any website can call the API, and the tests do not cover
+      the database or the infrastructure.
+    </p>
+  </Section>
+</CaseStudyLayout>
