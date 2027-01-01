@@ -6,7 +6,7 @@ import Flow from '../../components/CaseStudy/Flow.astro'
 
 <CaseStudyLayout
   name="Trading App"
-  description="How I built a live order book for bonds with Go, PostgreSQL, RabbitMQ, and server-sent events: the problem, the decisions, and the result."
+  description="How I built a live order book for bonds with Go, PostgreSQL, Redis, RabbitMQ, and server-sent events: the problem, the decisions, and the result."
   lead="A live order book for bonds. When someone places, cancels, or trades an order, everyone viewing that bond sees the book change without refreshing the page."
   repository="https://github.com/Victorinolavida/trading-app"
   video="https://videos.victorinolavida.com/demo_trading_v1"
@@ -59,7 +59,7 @@ import Flow from '../../components/CaseStudy/Flow.astro'
       second={{
         label: 'Delivery',
         steps: [
-          'The worker sends the message to RabbitMQ',
+          'The worker saves the book in Redis and sends it to RabbitMQ',
           'The gateway passes it to every open stream for that bond',
           'The browser shows the new book',
         ],
@@ -82,8 +82,19 @@ import Flow from '../../components/CaseStudy/Flow.astro'
     <p>
       Each update contains every price level and its totals. The browser
       replaces the book it has, so it never has to rebuild one from a series of
-      small changes. Someone opening the page gets the current book first, then
-      the updates. Redis keeps a counter for each bond that numbers its updates.
+      small changes.
+    </p>
+
+    <h3>Keep the latest book in Redis</h3>
+    <p>
+      Someone opening the page needs the current book before any update arrives.
+      The worker saves each new book in Redis, so the server does not have to
+      add up every open order again for each visitor. If Redis has no copy or
+      cannot answer, the book comes from PostgreSQL.
+    </p>
+    <p>
+      The server subscribes to updates before it reads that copy. A change that
+      happens in between waits in the queue instead of being missed.
     </p>
 
     <h3>Show five price levels</h3>
@@ -106,9 +117,10 @@ import Flow from '../../components/CaseStudy/Flow.astro'
       waits in the database until it can be sent.
     </p>
     <p>
-      Automated tests cover full and partial matches and the delivery of outbox
-      messages. They run on every pull request, with real PostgreSQL and
-      RabbitMQ instances for the integration tests.
+      Automated tests cover full and partial matches, the quantities left in the
+      book after a trade, and updates that arrive while the page is opening.
+      They run on every pull request, with real PostgreSQL, Redis, and RabbitMQ
+      instances for the integration tests.
     </p>
   </Section>
 </CaseStudyLayout>
