@@ -29,6 +29,7 @@ const projects = [
     ],
     url: 'https://github.com/Victorinolavida/trading-app',
     caseStudy: '/projects/trading-app/',
+    liveDemo: 'https://trading.victorinolavida.com/',
     video: 'https://videos.victorinolavida.com/demo_trading_v2.mp4',
   },
   {
@@ -44,6 +45,7 @@ const projects = [
     ],
     url: 'https://github.com/Victorinolavida/files-uploader',
     caseStudy: '/projects/files-uploader/',
+    liveDemo: 'https://files.victorinolavida.com/',
     video: 'https://videos.victorinolavida.com/demo_file_uploader_v1',
   },
   {
@@ -91,6 +93,18 @@ const projects = [
                     href={project.caseStudy}
                   >
                     Read the case study
+                  </a>
+                )}
+                {project.liveDemo && (
+                  <a
+                    class="project-link"
+                    data-analytics-event="live_demo_click"
+                    data-analytics-value={project.name}
+                    href={project.liveDemo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Try the live demo <span aria-hidden="true">↗</span>
                   </a>
                 )}
                 <a

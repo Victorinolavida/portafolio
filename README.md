@@ -58,7 +58,7 @@ The site runs at `http://localhost:4321`. The values in `.env` are optional.
 | Sponsors                             | `src/components/Sponsors.astro`     |
 | Site title, description, social URLs | `src/consts.ts`                     |
 
-A project can include a demo video. Set `video` to its URL without a file extension and host both a `.webm` and an `.mp4` version, or use a full `.mp4` URL to offer only that file. To add a case study, create a page in `src/pages/projects/` with `CaseStudyLayout` and set `caseStudy` to its path.
+A project can include a demo video. Set `video` to its URL without a file extension and host both a `.webm` and an `.mp4` version, or use a full `.mp4` URL to offer only that file. To add a case study, create a page in `src/pages/projects/` with `CaseStudyLayout` and set `caseStudy` to its path. If the app is running somewhere, set `liveDemo` to its URL in both places to show a link to it.
 
 ## Environment variables
 
@@ -84,6 +84,7 @@ When Google Analytics is enabled, the site sends these events:
 | `social_link_click`        | Click on a GitHub or LinkedIn link       | `platform`     |
 | `project_link_click`       | Click on a project's GitHub link         | `project_name` |
 | `case_study_click`         | Click on a project's case study link     | `project_name` |
+| `live_demo_click`          | Click on a project's live demo link      | `project_name` |
 | `section_navigation_click` | Click on a link to a section of the page | `section`      |
 
 To see the parameters in reports, register `platform`, `project_name`, and `section` in Google Analytics under **Admin > Custom definitions**, as custom dimensions with the event scope. Without this, reports show how many clicks there were, but not which project, platform, or section they were for.
