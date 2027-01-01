@@ -9,6 +9,8 @@ import Flow from '../../components/CaseStudy/Flow.astro'
   description="How I built a URL shortener with Go, PostgreSQL, and Redis: the problem, the decisions, and the result."
   lead="A URL shortener with links that can expire and statistics for every click."
   repository="https://github.com/Victorinolavida/url_shorter"
+  video="https://videos.victorinolavida.com/demo_url_shorten_v1"
+  videoLabel="URL Shortener demonstration: creating a link, opening it, and viewing its statistics"
 >
   <Section title="Problem">
     <p>
@@ -83,6 +85,11 @@ import Flow from '../../components/CaseStudy/Flow.astro'
   </Section>
 
   <Section title="Result">
+    <p>
+      In the demo, a link to the Go documentation is shortened with a one-hour
+      expiration. Opening it leads to the original page, and the click appears
+      in the link's statistics.
+    </p>
     <p>
       The service has a small web page for creating links and seeing their
       clicks by day and by device. The page is built into the Go program, so

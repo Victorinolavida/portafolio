@@ -9,7 +9,7 @@ import Flow from '../../components/CaseStudy/Flow.astro'
   description="How I built a live order book for bonds with Go, PostgreSQL, Redis, RabbitMQ, and server-sent events: the problem, the decisions, and the result."
   lead="A live order book for bonds. When someone places, cancels, or trades an order, everyone viewing that bond sees the book change without refreshing the page."
   repository="https://github.com/Victorinolavida/trading-app"
-  video="https://videos.victorinolavida.com/demo_trading_v1"
+  video="https://videos.victorinolavida.com/demo_trading_v2.mp4"
   videoLabel="Trading App demonstration: placing orders and watching the order book update"
 >
   <Section title="Problem">
@@ -108,9 +108,9 @@ import Flow from '../../components/CaseStudy/Flow.astro'
   <Section title="Result">
     <p>
       The app covers the full path, from placing an order to seeing it in the
-      book. In the demo, a buy order at 102 meets a sell order at 101. They
-      trade, the sell order leaves the book, and the chart redraws without a
-      page refresh.
+      book. In the demo, a buy order for 2,000 waits in the book until a sell
+      order for 50 arrives at the same price. They trade, the book drops to
+      1,950, and the chart redraws without a page refresh.
     </p>
     <p>
       A failed order never reaches the screen. If RabbitMQ is down, the update

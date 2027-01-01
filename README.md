@@ -58,7 +58,7 @@ The site runs at `http://localhost:4321`. The values in `.env` are optional.
 | Sponsors                             | `src/components/Sponsors.astro`     |
 | Site title, description, social URLs | `src/consts.ts`                     |
 
-A project can include a demo video. Set `video` to its URL without a file extension, and host both a `.webm` and an `.mp4` version at that address. To add a case study, create a page in `src/pages/projects/` with `CaseStudyLayout` and set `caseStudy` to its path.
+A project can include a demo video. Set `video` to its URL without a file extension and host both a `.webm` and an `.mp4` version, or use a full `.mp4` URL to offer only that file. To add a case study, create a page in `src/pages/projects/` with `CaseStudyLayout` and set `caseStudy` to its path.
 
 ## Environment variables
 

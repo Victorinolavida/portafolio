@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro'
+import Video from '../components/Project/Video.astro'
 import { SITE_TITLE } from '../consts'
 
 interface Props {
@@ -7,7 +8,7 @@ interface Props {
   description: string
   lead: string
   repository: string
-  /** URL of the demo video without its file extension */
+  /** URL of the demo video, see components/Project/Video.astro */
   video?: string
   videoLabel?: string
 }
@@ -34,18 +35,7 @@ const { name, description, lead, repository, video, videoLabel } = Astro.props
 
     {
       video && (
-        <video
-          class="project-video"
-          controls
-          muted
-          playsinline
-          preload="metadata"
-          aria-label={videoLabel ?? `${name} demonstration`}
-        >
-          <source src={`${video}.webm`} type="video/webm" />
-          <source src={`${video}.mp4`} type="video/mp4" />
-          Your browser does not support embedded video.
-        </video>
+        <Video src={video} label={videoLabel ?? `${name} demonstration`} />
       )
     }
 

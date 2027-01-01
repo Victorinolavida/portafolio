@@ -1,6 +1,7 @@
 ---
 import PortafolioProject from './Project/Portafolio.project.astro'
 import Icons from './Project/IconContainer.astro'
+import Video from './Project/Video.astro'
 
 const icon = (name: string, caption: string) => ({
   href: `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${name}/${name}-original.svg`,
@@ -28,7 +29,7 @@ const projects = [
     ],
     url: 'https://github.com/Victorinolavida/trading-app',
     caseStudy: '/projects/trading-app/',
-    video: 'https://videos.victorinolavida.com/demo_trading_v1',
+    video: 'https://videos.victorinolavida.com/demo_trading_v2.mp4',
   },
   {
     name: 'Files Uploader',
@@ -52,6 +53,7 @@ const projects = [
     technologies: [go, postgres, icon('redis', 'Redis'), docker],
     url: 'https://github.com/Victorinolavida/url_shorter',
     caseStudy: '/projects/url-shortener/',
+    video: 'https://videos.victorinolavida.com/demo_url_shorten_v1',
   },
   {
     name: 'Serverless Go Function',
@@ -105,18 +107,10 @@ const projects = [
             )}
           </div>
           {project.video && (
-            <video
-              class="project-video"
-              controls
-              muted
-              playsinline
-              preload="metadata"
-              aria-label={`${project.name} demonstration`}
-            >
-              <source src={`${project.video}.webm`} type="video/webm" />
-              <source src={`${project.video}.mp4`} type="video/mp4" />
-              Your browser does not support embedded video.
-            </video>
+            <Video
+              src={project.video}
+              label={`${project.name} demonstration`}
+            />
           )}
           {project.technologies && <Icons icons={project.technologies} />}
         </article>
