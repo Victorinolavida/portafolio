@@ -16,6 +16,11 @@
   line-height: 1.25;
   letter-spacing: -0.03em;
 }
+.case-study-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
 .case-study > .project-video {
   margin-bottom: 72px;
 }

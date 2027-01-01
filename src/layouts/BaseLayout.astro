@@ -40,6 +40,7 @@ const enableGoogleAnalytics = import.meta.env.PUBLIC_ENABLE_ANALYTICS === 'true'
           social_link_click: 'platform',
           project_link_click: 'project_name',
           case_study_click: 'project_name',
+          live_demo_click: 'project_name',
           section_navigation_click: 'section',
         }[name]
         gtag('event', name, parameter && value ? { [parameter]: value } : {})
