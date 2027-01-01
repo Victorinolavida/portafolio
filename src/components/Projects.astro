@@ -27,6 +27,7 @@ const projects = [
       docker,
     ],
     url: 'https://github.com/Victorinolavida/trading-app',
+    caseStudy: '/projects/trading-app/',
     video: 'https://videos.victorinolavida.com/demo_trading_v1',
   },
   {
@@ -76,7 +77,17 @@ const projects = [
             <h3>{project.name}</h3>
             {project.description && <p>{project.description}</p>}
             {project.url && (
-              <p>
+              <p class="project-links">
+                {project.caseStudy && (
+                  <a
+                    class="project-link"
+                    data-analytics-event="case_study_click"
+                    data-analytics-value={project.name}
+                    href={project.caseStudy}
+                  >
+                    Read the case study
+                  </a>
+                )}
                 <a
                   class="project-link"
                   data-analytics-event="project_link_click"

@@ -1,6 +1,6 @@
 # Victorino Lavida · Portfolio
 
-Source code for [victorinolavida.com](https://victorinolavida.com), my personal portfolio. It is a single static page covering my work experience, projects, and background as a backend engineer.
+Source code for [victorinolavida.com](https://victorinolavida.com), my personal portfolio. It is a static site covering my work experience, projects, and background as a backend engineer, with a case study page for the Trading App project.
 
 Built with [Astro](https://astro.build), TypeScript, and plain CSS, and deployed on [Vercel](https://vercel.com).
 
@@ -37,7 +37,8 @@ The site runs at `http://localhost:4321`. The values in `.env` are optional.
 │   ├── components/       Page sections and shared components
 │   │   └── Project/      Technology icons and standalone project cards
 │   ├── content/data.ts   Work experience entries
-│   ├── pages/index.astro The page, including click tracking
+│   ├── layouts/          Shared page layout, including click tracking
+│   ├── pages/            Home page and project case studies
 │   ├── styles/           One stylesheet per section, loaded by global.css
 │   ├── types/            Shared TypeScript types
 │   └── consts.ts         Site title, description, and social links
@@ -51,12 +52,13 @@ The site runs at `http://localhost:4321`. The values in `.env` are optional.
 | :----------------------------------- | :---------------------------------- |
 | Work experience                      | `src/content/data.ts`               |
 | Projects                             | `src/components/Projects.astro`     |
+| Project case studies                 | `src/pages/projects/`               |
 | Introduction                         | `src/components/Introduction.astro` |
 | About                                | `src/components/AboutMe.astro`      |
 | Sponsors                             | `src/components/Sponsors.astro`     |
 | Site title, description, social URLs | `src/consts.ts`                     |
 
-A project can include a demo video. Set `video` to its URL without a file extension, and host both a `.webm` and an `.mp4` version at that address.
+A project can include a demo video. Set `video` to its URL without a file extension, and host both a `.webm` and an `.mp4` version at that address. To link a case study, add a page in `src/pages/projects/` and set `caseStudy` to its path.
 
 ## Environment variables
 
@@ -81,11 +83,12 @@ When Google Analytics is enabled, the site sends these events:
 | `contact_email_click`      | Click on the email address               | None           |
 | `social_link_click`        | Click on a GitHub or LinkedIn link       | `platform`     |
 | `project_link_click`       | Click on a project's GitHub link         | `project_name` |
+| `case_study_click`         | Click on a project's case study link     | `project_name` |
 | `section_navigation_click` | Click on a link to a section of the page | `section`      |
 
 `cv_download` counts clicks, not completed downloads. Browser settings and extensions can block any of these events.
 
-To track another link, add `data-analytics-event` and, optionally, `data-analytics-value` to it. A new event that sends a value also needs a parameter name in the click handler in `src/pages/index.astro`.
+To track another link, add `data-analytics-event` and, optionally, `data-analytics-value` to it. A new event that sends a value also needs a parameter name in the click handler in `src/layouts/BaseLayout.astro`.
 
 ## Deployment
 

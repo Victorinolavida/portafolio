@@ -43,6 +43,11 @@
   .sponsors-content {
     margin-left: 0;
   }
+  .case-study-section {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-bottom: 60px;
+  }
 }
 @media (max-width: 550px) {
   .site-nav {
@@ -105,6 +110,18 @@
   }
   .sponsors-gallery {
     gap: 1rem;
+  }
+  .case-study-header {
+    padding: 32px 0 40px;
+  }
+  .case-study > .project-video {
+    margin-bottom: 48px;
+  }
+  .order-flow {
+    grid-template-columns: 1fr;
+  }
+  .order-flow-commit::after {
+    content: ' ↓' / '';
   }
   .footer-bottom {
     margin-top: 50px;

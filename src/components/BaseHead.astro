@@ -16,7 +16,7 @@ const personSchema = {
   '@type': 'Person',
   name: 'José Victorino Ruiz Lavida',
   jobTitle: 'Backend Engineer',
-  url: canonicalURL.href,
+  url: new URL('/', Astro.site).href,
   sameAs: [GITHUB_LINK, LINKEDIN_LINK],
   alumniOf: {
     '@type': 'CollegeOrUniversity',
@@ -41,17 +41,17 @@ const personSchema = {
 />
 <meta name="generator" content={Astro.generator} />
 <link rel="canonical" href={canonicalURL} />
-<title>{title} | Backend Engineer</title>
+<title>{title}</title>
 <meta name="description" content={description} />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={SITE_TITLE} />
-<meta property="og:title" content={`${title} | Backend Engineer`} />
+<meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:image" content={imageURL} />
 <meta property="og:image:alt" content="Portrait of Victorino Lavida" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={`${title} | Backend Engineer`} />
+<meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageURL} />
 <meta name="twitter:image:alt" content="Portrait of Victorino Lavida" />
