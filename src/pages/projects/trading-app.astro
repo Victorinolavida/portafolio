@@ -1,0 +1,126 @@
+---
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro'
+import Section from '../../components/CaseStudy/Section.astro'
+import Flow from '../../components/CaseStudy/Flow.astro'
+---
+
+<CaseStudyLayout
+  name="Trading App"
+  description="How I built a live order book for bonds with Go, PostgreSQL, Redis, RabbitMQ, and server-sent events: the problem, the decisions, and the result."
+  lead="A live order book for bonds. When someone places, cancels, or trades an order, everyone viewing that bond sees the book change without refreshing the page."
+  repository="https://github.com/Victorinolavida/trading-app"
+  video="https://videos.victorinolavida.com/demo_trading_v2.mp4"
+  videoLabel="Trading App demonstration: placing orders and watching the order book update"
+>
+  <Section title="Problem">
+    <p>
+      An order book lists the prices people will pay for a bond and the prices
+      others will sell it for. Traders make decisions from it, so it has to be
+      current, and it has to be right.
+    </p>
+    <p>
+      An update has to reach every open screen, not only the screen of the
+      person who placed the order. One order can also change several records:
+      the order itself, the orders it matches, and the resulting trades. If any
+      of those fail to save, nobody should see them in the book.
+    </p>
+  </Section>
+
+  <Section title="Decisions">
+    <h3>Show only what was saved</h3>
+    <p>
+      My first version saved the order, then published the new book as a
+      separate step. If publishing failed, the order existed but open screens
+      kept showing the old book.
+    </p>
+    <p>
+      Now the order, its trades, and the update message are saved in a single
+      PostgreSQL transaction. This is the transactional outbox pattern. If any
+      step fails, everything is undone and nobody sees a change. If it succeeds,
+      the message is already in the database, and a worker keeps trying until
+      RabbitMQ confirms it.
+    </p>
+    <p>
+      The cost is a short delay. Once it has caught up, the worker checks for
+      new messages every two seconds.
+    </p>
+
+    <Flow
+      first={{
+        label: 'One PostgreSQL transaction',
+        steps: [
+          'Lock the bond, so its orders are handled one at a time',
+          'Save the order and match it against the book',
+          'Save any trades',
+          'Save the updated book as a message in the outbox',
+        ],
+      }}
+      link="Commit"
+      second={{
+        label: 'Delivery',
+        steps: [
+          'The worker saves the book in Redis and sends it to RabbitMQ',
+          'The gateway passes it to every open stream for that bond',
+          'The browser shows the new book',
+        ],
+      }}
+      caption="The path of a new order. No screen hears about it before the commit."
+    />
+
+    <h3>Stream updates with server-sent events</h3>
+    <p>
+      Orders reach the server as ordinary HTTP requests. Only the book has to
+      travel the other way, so a one-way stream was enough and I did not need
+      WebSockets. The browser also reconnects by itself if the connection drops.
+    </p>
+    <p>
+      The server sends an update when an order is created, canceled, or traded,
+      and when it expires.
+    </p>
+
+    <h3>Send the whole book, not the changes</h3>
+    <p>
+      Each update contains every price level and its totals. The browser
+      replaces the book it has, so it never has to rebuild one from a series of
+      small changes.
+    </p>
+
+    <h3>Keep the latest book in Redis</h3>
+    <p>
+      Someone opening the page needs the current book before any update arrives.
+      The worker saves each new book in Redis, so the server does not have to
+      add up every open order again for each visitor. If Redis has no copy or
+      cannot answer, the book comes from PostgreSQL.
+    </p>
+    <p>
+      The server subscribes to updates before it reads that copy. A change that
+      happens in between waits in the queue instead of being missed.
+    </p>
+
+    <h3>Show five price levels</h3>
+    <p>
+      The table shows the best five prices on each side, because those are the
+      ones a new order reaches first. A chart below it covers up to 20 levels
+      for the wider picture.
+    </p>
+  </Section>
+
+  <Section title="Result">
+    <p>
+      The app covers the full path, from placing an order to seeing it in the
+      book. In the demo, a buy order for 2,000 waits in the book until a sell
+      order for 50 arrives at the same price. They trade, the book drops to
+      1,950, and the chart redraws without a page refresh.
+    </p>
+    <p>
+      A failed order never reaches the screen. If RabbitMQ is down, the update
+      waits in the database until it can be sent.
+    </p>
+    <p>
+      Automated tests cover full and partial matches, the quantities left in the
+      book after a trade, and updates that arrive while the page is opening.
+      They run on every pull request, with real PostgreSQL, Redis, and RabbitMQ
+      instances for the integration tests.
+    </p>
+  </Section>
+</CaseStudyLayout>

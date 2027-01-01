@@ -1,0 +1,49 @@
+---
+import BaseHead from '../components/BaseHead.astro'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import Analytics from '@vercel/analytics/astro'
+import GoogleAnalytics from '../components/GoogleAnalytics.astro'
+
+interface Props {
+  title: string
+  description: string
+}
+
+const { title, description } = Astro.props
+const enableGoogleAnalytics = import.meta.env.PUBLIC_ENABLE_ANALYTICS === 'true'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    {enableGoogleAnalytics && <GoogleAnalytics />}
+    <BaseHead title={title} description={description} />
+    <Analytics />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline>
+      document.addEventListener('click', (event) => {
+        const link =
+          event.target instanceof Element &&
+          event.target.closest('[data-analytics-event]')
+        if (!link || typeof gtag !== 'function') return
+
+        const name = link.getAttribute('data-analytics-event')
+        const value = link.getAttribute('data-analytics-value')
+        const parameter = {
+          social_link_click: 'platform',
+          project_link_click: 'project_name',
+          case_study_click: 'project_name',
+          section_navigation_click: 'section',
+        }[name]
+        gtag('event', name, parameter && value ? { [parameter]: value } : {})
+      })
+    </script>
+  </body>
+</html>

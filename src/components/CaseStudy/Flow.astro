@@ -1,0 +1,34 @@
+---
+interface Stage {
+  label: string
+  steps: string[]
+}
+
+interface Props {
+  /** The outlined stage, shown first */
+  first: Stage
+  /** What moves the work from the first stage to the second */
+  link: string
+  second: Stage
+  caption: string
+}
+
+const { first, link, second, caption } = Astro.props
+---
+
+<figure class="flow">
+  <div class="flow-outlined">
+    <p class="flow-label">{first.label}</p>
+    <ol>
+      {first.steps.map((step) => <li>{step}</li>)}
+    </ol>
+  </div>
+  <p class="flow-link">{link}</p>
+  <div>
+    <p class="flow-label">{second.label}</p>
+    <ol start={first.steps.length + 1}>
+      {second.steps.map((step) => <li>{step}</li>)}
+    </ol>
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>

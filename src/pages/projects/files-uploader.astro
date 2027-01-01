@@ -1,0 +1,110 @@
+---
+import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro'
+import Section from '../../components/CaseStudy/Section.astro'
+import Flow from '../../components/CaseStudy/Flow.astro'
+---
+
+<CaseStudyLayout
+  name="Files Uploader"
+  description="How I built a file upload service with Go, MinIO, Redis, and SQLite: the problem, the decisions, and the result."
+  lead="A service for uploading files of up to 4 GB. They go straight from the browser to storage, and appear in your list once a background worker has checked them."
+  repository="https://github.com/Victorinolavida/files-uploader"
+  video="https://videos.victorinolavida.com/demo_file_uploader_v1"
+  videoLabel="Files Uploader demonstration: uploading two files and seeing them appear in the list"
+>
+  <Section title="Problem">
+    <p>
+      If uploads pass through the API, the server has to carry every byte of
+      every file. A connection that drops near the end of a large file also
+      means sending all of it again.
+    </p>
+    <p>
+      Uploading straight to storage avoids the first problem but creates
+      another: the API never sees the file. It needs a way to learn that an
+      upload finished, and to check that the file is the one the user described.
+    </p>
+  </Section>
+
+  <Section title="Decisions">
+    <h3>Let the browser upload to storage</h3>
+    <p>
+      The API answers each request with a presigned URL, a temporary link that
+      allows one specific upload to MinIO, an S3-compatible storage server. The
+      API handles the file's details, never its contents.
+    </p>
+
+    <h3>Split large files into parts</h3>
+    <p>
+      Files of 10 MB or more are sent in parts of up to 10 MB, four at a time.
+      Each part gets up to three attempts, so a brief network error costs one
+      part instead of the whole file.
+    </p>
+
+    <h3>Keep new files apart until they are checked</h3>
+    <p>
+      Every upload lands in a quarantine folder. When it arrives, MinIO adds an
+      event to a Redis list, and a worker compares the file's real size with the
+      size the user declared. A match is moved to its final folder. Anything
+      else is rejected.
+    </p>
+    <p>
+      For now the worker checks only the size. This step is also where a malware
+      scan would go.
+    </p>
+
+    <Flow
+      first={{
+        label: 'Upload',
+        steps: [
+          'The browser asks the API for an upload link',
+          'The API saves the file details and returns the link',
+          'The browser sends the file to quarantine in MinIO',
+        ],
+      }}
+      link="Event"
+      second={{
+        label: 'Check',
+        steps: [
+          'The worker reads the event from Redis',
+          'It compares the real size with the declared size',
+          'It moves the file out of quarantine',
+          'The browser adds the file to the list',
+        ],
+      }}
+      caption="The path of a valid file. Nothing is listed before the check."
+    />
+
+    <h3>Tell the browser when a file is ready</h3>
+    <p>
+      The check happens after the upload ends, so the browser cannot know the
+      outcome by itself. The worker announces each accepted file through Redis,
+      and the API passes it on with server-sent events, only to the user who
+      owns it.
+    </p>
+
+    <h3>Use SQLite, and wait for its lock</h3>
+    <p>
+      SQLite keeps the setup small, with no database server to run. The API and
+      the worker write to the same file, though, and uploads failed when both
+      wrote at once. Each one now waits up to five seconds for the other to
+      finish.
+    </p>
+  </Section>
+
+  <Section title="Result">
+    <p>
+      In the demo, a 45.8 MB video and a 5 MB song upload together. The video is
+      sent in parts and the song in one piece, and both appear in the list
+      without a page refresh.
+    </p>
+    <p>
+      Users can list, download, and delete only their own files. The project
+      runs with Docker Compose or on a local Kubernetes cluster, where health
+      checks restart the worker if it gets stuck.
+    </p>
+    <p>
+      Automated tests run on every pull request. They cover rejected files,
+      access to other users' files, and waiting for the database lock.
+    </p>
+  </Section>
+</CaseStudyLayout>

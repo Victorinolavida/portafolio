@@ -1,6 +1,7 @@
 ---
 import PortafolioProject from './Project/Portafolio.project.astro'
 import Icons from './Project/IconContainer.astro'
+import Video from './Project/Video.astro'
 
 const icon = (name: string, caption: string) => ({
   href: `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${name}/${name}-original.svg`,
@@ -27,7 +28,8 @@ const projects = [
       docker,
     ],
     url: 'https://github.com/Victorinolavida/trading-app',
-    video: 'https://videos.victorinolavida.com/demo_trading_v1',
+    caseStudy: '/projects/trading-app/',
+    video: 'https://videos.victorinolavida.com/demo_trading_v2.mp4',
   },
   {
     name: 'Files Uploader',
@@ -41,6 +43,7 @@ const projects = [
       docker,
     ],
     url: 'https://github.com/Victorinolavida/files-uploader',
+    caseStudy: '/projects/files-uploader/',
     video: 'https://videos.victorinolavida.com/demo_file_uploader_v1',
   },
   {
@@ -49,12 +52,15 @@ const projects = [
       'A Go URL shortener with Redis caching, background link expiration, and click analytics.',
     technologies: [go, postgres, icon('redis', 'Redis'), docker],
     url: 'https://github.com/Victorinolavida/url_shorter',
+    caseStudy: '/projects/url-shortener/',
+    video: 'https://videos.victorinolavida.com/demo_url_shorten_v1',
   },
   {
     name: 'Serverless Go Function',
     description:
       'A Go function deployed to AWS Lambda with infrastructure defined as code.',
     url: 'https://github.com/Victorinolavida/go-aws',
+    caseStudy: '/projects/serverless-go-function/',
     technologies: [
       go,
       icon('amazonwebservices', 'AWS Lambda'),
@@ -76,7 +82,17 @@ const projects = [
             <h3>{project.name}</h3>
             {project.description && <p>{project.description}</p>}
             {project.url && (
-              <p>
+              <p class="project-links">
+                {project.caseStudy && (
+                  <a
+                    class="project-link"
+                    data-analytics-event="case_study_click"
+                    data-analytics-value={project.name}
+                    href={project.caseStudy}
+                  >
+                    Read the case study
+                  </a>
+                )}
                 <a
                   class="project-link"
                   data-analytics-event="project_link_click"
@@ -91,18 +107,10 @@ const projects = [
             )}
           </div>
           {project.video && (
-            <video
-              class="project-video"
-              controls
-              muted
-              playsinline
-              preload="metadata"
-              aria-label={`${project.name} demonstration`}
-            >
-              <source src={`${project.video}.webm`} type="video/webm" />
-              <source src={`${project.video}.mp4`} type="video/mp4" />
-              Your browser does not support embedded video.
-            </video>
+            <Video
+              src={project.video}
+              label={`${project.name} demonstration`}
+            />
           )}
           {project.technologies && <Icons icons={project.technologies} />}
         </article>
