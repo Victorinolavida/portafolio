@@ -1,76 +1,96 @@
-# Astro Starter Kit: Blog
+# Victorino Lavida · Portfolio
+
+Source code for [victorinolavida.com](https://victorinolavida.com), my personal portfolio. It is a single static page covering my work experience, projects, and background as a backend engineer.
+
+Built with [Astro](https://astro.build), TypeScript, and plain CSS, and deployed on [Vercel](https://vercel.com).
+
+## Getting started
+
+You need Node.js 22.13 or later and [pnpm](https://pnpm.io) 11.
 
 ```sh
-pnpm create astro@latest --template blog
+git clone https://github.com/Victorinolavida/portafolio.git
+cd portafolio
+pnpm install
+cp .env.example .env
+pnpm dev
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/blog)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/blog)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/blog/devcontainer.json)
+The site runs at `http://localhost:4321`. The values in `.env` are optional.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Commands
 
-![blog](https://github.com/withastro/astro/assets/2244813/ff10799f-a816-4703-b967-c78997e8323d)
+| Command        | Action                                             |
+| :------------- | :------------------------------------------------- |
+| `pnpm dev`     | Start the local dev server                         |
+| `pnpm build`   | Type-check, then build the site to `./dist/`       |
+| `pnpm preview` | Serve the production build locally                 |
+| `pnpm lint`    | Check formatting with Prettier                     |
+| `pnpm format`  | Format all files with Prettier                     |
+| `pnpm astro`   | Run Astro CLI commands, such as `pnpm astro check` |
 
-Features:
-
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and OpenGraph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Project structure
 
 ```text
-├── public/
+├── public/               Static files: photos, icons, fonts
 ├── src/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+│   ├── components/       Page sections and shared components
+│   │   └── Project/      Technology icons and standalone project cards
+│   ├── content/data.ts   Work experience entries
+│   ├── pages/index.astro The page, including click tracking
+│   ├── styles/           One stylesheet per section, loaded by global.css
+│   ├── types/            Shared TypeScript types
+│   └── consts.ts         Site title, description, and social links
+├── .env.example          Environment variable template
+└── astro.config.mjs      Site URL and Astro integrations
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Updating content
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+| To change                            | Edit                                |
+| :----------------------------------- | :---------------------------------- |
+| Work experience                      | `src/content/data.ts`               |
+| Projects                             | `src/components/Projects.astro`     |
+| Introduction                         | `src/components/Introduction.astro` |
+| About                                | `src/components/AboutMe.astro`      |
+| Sponsors                             | `src/components/Sponsors.astro`     |
+| Site title, description, social URLs | `src/consts.ts`                     |
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+A project can include a demo video. Set `video` to its URL without a file extension, and host both a `.webm` and an `.mp4` version at that address.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Environment variables
 
-## 🧞 Commands
+| Variable                  | Purpose                                                            | Default |
+| :------------------------ | :----------------------------------------------------------------- | :------ |
+| `CV_URL`                  | Public HTTP or HTTPS URL of the CV. The button is hidden if unset. | Unset   |
+| `PUBLIC_ENABLE_ANALYTICS` | Set to `true` to load Google Analytics and Google Tag Manager.     | `false` |
 
-To show the Download CV button, set `CV_URL` to the public HTTP or HTTPS URL of your CV. For local development, copy `.env.example` to `.env` and set the value there. The URL is public and must not contain secrets. If it is unset, the button is hidden.
+Both values are read at build time and end up in the public page, so they must not contain secrets. Changing either one requires a new deployment.
 
-This site is built statically, so changing `CV_URL` requires a new build and deployment. On Cloudflare Pages, set it under your project's **Settings > Environment variables**, then trigger a new deployment; no Git commit is needed. For reliable downloading, configure the file host to return `Content-Disposition: attachment`; otherwise the browser may open the CV instead.
+For `CV_URL`, configure the file host to return `Content-Disposition: attachment`. Otherwise, the browser may open the CV instead of downloading it.
 
-Google Analytics records a `cv_download` event when a visitor clicks the Download CV link. Check the event in the GA4 Realtime or Events report after deployment. The event counts clicks, not confirmed file downloads, and can be blocked by browser settings or extensions.
+## Analytics
 
-Google Analytics and Google Tag Manager are disabled by default. Set `PUBLIC_ENABLE_ANALYTICS=true` in your hosting provider's production environment variables to enable them. Leave it unset or `false` locally and in preview environments. This is a build-time setting, so redeploy after changing it.
+Vercel Analytics is always included. Google Analytics and Google Tag Manager load only when `PUBLIC_ENABLE_ANALYTICS` is `true`, so leave it off locally and in preview deployments.
 
-All commands are run from the root of the project, from a terminal:
+When Google Analytics is enabled, the site sends these events:
 
-| Command             | Action                                           |
-| :------------------ | :----------------------------------------------- |
-| `pnpm install`      | Installs dependencies                            |
-| `pnpm dev`          | Starts local dev server at `localhost:4321`      |
-| `pnpm build`        | Build your production site to `./dist/`          |
-| `pnpm preview`      | Preview your build locally, before deploying     |
-| `pnpm astro ...`    | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro --help` | Get help using the Astro CLI                     |
+| Event                      | Trigger                                  | Parameter      |
+| :------------------------- | :--------------------------------------- | :------------- |
+| `cv_download`              | Click on Download CV                     | None           |
+| `contact_email_click`      | Click on the email address               | None           |
+| `social_link_click`        | Click on a GitHub or LinkedIn link       | `platform`     |
+| `project_link_click`       | Click on a project's GitHub link         | `project_name` |
+| `section_navigation_click` | Click on a link to a section of the page | `section`      |
 
-## 👀 Want to learn more?
+`cv_download` counts clicks, not completed downloads. Browser settings and extensions can block any of these events.
 
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+To track another link, add `data-analytics-event` and, optionally, `data-analytics-value` to it. A new event that sends a value also needs a parameter name in the click handler in `src/pages/index.astro`.
+
+## Deployment
+
+The site is hosted on Vercel. Set the environment variables in the project's **Settings > Environment Variables**, then redeploy for them to take effect.
 
 ## Credit
 
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+The project started from Astro's blog template, which is based on [Bear Blog](https://github.com/HermanMartinus/bearblog/).
