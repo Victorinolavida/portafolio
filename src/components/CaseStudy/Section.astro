@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string
+}
+
+const { title } = Astro.props
+const id = title.toLowerCase()
+---
+
+<section class="case-study-section" aria-labelledby={id}>
+  <h2 id={id}>{title}</h2>
+  <div class="case-study-body">
+    <slot />
+  </div>
+</section>

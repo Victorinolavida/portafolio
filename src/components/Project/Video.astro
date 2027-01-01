@@ -1,0 +1,26 @@
+---
+interface Props {
+  /**
+   * URL of the video. Leave out the file extension to offer both a .webm and
+   * an .mp4 version, or end it in .mp4 to use only that file.
+   */
+  src: string
+  label: string
+}
+
+const { src, label } = Astro.props
+const onlyMp4 = src.endsWith('.mp4')
+---
+
+<video
+  class="project-video"
+  controls
+  muted
+  playsinline
+  preload="metadata"
+  aria-label={label}
+>
+  {!onlyMp4 && <source src={`${src}.webm`} type="video/webm" />}
+  <source src={onlyMp4 ? src : `${src}.mp4`} type="video/mp4" />
+  Your browser does not support embedded video.
+</video>

@@ -27,6 +27,11 @@
   color: #555;
   margin-top: 1rem;
 }
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
 .project-link {
   font-size: 0.85rem;
 }
